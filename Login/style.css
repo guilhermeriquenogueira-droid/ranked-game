@@ -1,0 +1,212 @@
+body {
+  background: red;
+}
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #2e026d 0%, #11001f 50%, #000 100%);
+  font-family: "inter", sans-serif;
+  display: grid;
+  place-items: center;
+  margin: 0;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background-image: 
+    radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 40px 70px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 90px 40px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 130px 80px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 160px 120px, #ddd, rgba(0,0,0,0));
+  background-repeat: repeat;
+  background-size: 200px 200px; 
+  opacity: 0.3; 
+  z-index: -1; 
+
+@keyframes space-twinkle {
+  from {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0.6;
+    transform: scale(1.05); 
+  }
+}
+
+}
+
+p {
+  color: #ffffff; 
+  font-size: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.form {
+  position: relative;
+  width: 100%;
+  max-width: 28rem;
+  padding: 1px; 
+  border-radius: 20px;
+}
+
+.form-content {
+  background: #121212;
+  padding: 4rem;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9);
+}
+
+@property --deg {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.form::before,
+.form::after{
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: conic-gradient(
+    from var(--deg),
+    #00c3ff,
+    #4d0199,
+    #6300c6,
+    #009dcd
+  );
+  
+  border-radius: inherit;
+  animation: autoRotate 4s linear infinite;
+  z-index: -1;
+
+}
+
+.form::after{
+  filter: blur(18px);
+  opacity: 0.8;
+}
+
+label {
+  width: 100%;
+  color: #999;
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+  transition: 0.15s linear;
+}
+
+label:focus-within {
+  color: #8d3dc8;
+}
+
+input {
+  font-size: 1.1875rem;
+  color: #ffffff;
+  background: transparent; 
+  border: none;
+  border-bottom: 1px solid #333; 
+  padding: 1rem 0 0.5rem 0;
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+input:focus {
+  outline: none;
+  border-bottom: 1px solid #8d3dc8; 
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  --primary: 270 80% 55%;
+}
+
+button {
+  font-size: 0.8125rem;
+  line-height: 2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  width: 100%;
+  padding: 0.8rem 2rem;
+  background: #8d3dc8;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  position: relative;
+  isolation: isolate;
+  transition: all 0.3s ease;
+}
+
+button::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--angle),
+    transparent 80%,
+    #8d3dc8 90%,
+    transparent 100%
+  );
+  animation: rotate 4s linear infinite;
+  z-index: -1;
+  filter: blur(8px);
+  opacity: 0.5;
+}
+
+button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(141, 61, 200, 0.4);
+}
+
+@keyframes rotate {
+  from { --angle: 0deg; }
+  to   { --angle: 360deg; }
+}
+
+button:hover,
+button:focus {
+  background: #8d3dc8;
+  color: #fff;
+  box-shadow: 0 0 30px rgba(141, 61, 200, 0.8);
+  outline: none;
+}
+
+a {
+  display: inline-block;
+  text-decoration: none;
+  color: #a34cd8;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+a:first-of-type {
+  margin-top: 3rem;
+}
+
+a + a {
+  margin-top: 1.125rem;
+}
+
+@keyframes autoRotate {
+  to {
+    --deg: 360deg;
+  }
+}
